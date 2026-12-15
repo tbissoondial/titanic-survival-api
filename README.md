@@ -108,7 +108,19 @@ cd serving
 pip install -r requirements.txt
 python app.py
 ```
+## Problems I Fixed
 
+- **API crashed on startup:** numpy wasn't pinned, so a newer version was installed that didn't work with pandas 2.0.3. I pinned numpy to 1.24.3, the version used for training.
+- **Training failed on a fresh copy:** the script saved charts to a `models/` folder that didn't exist. It now creates the folder first.
+- **Health check relied on a missing tool:** it used `curl`, which the slim Python image doesn't normally include. It now uses Python.
+- **Predictions for boys were too low:** the API labelled them "Mr", but the training data uses "Master". Fixing this raised one test case (age 5, second class) from 43% to 85%.
+- **Invalid input was accepted:** values like `"Sex": "banana"` still got a prediction. They now return a 422 error.
+
+## About This Project
+
+Built from a guided course project, with AI assistance on debugging and fixes.
+
+Docker image: https://hub.docker.com/r/tbissoondial09/titanic-survival-api
 ## License
 
 This project is for educational purposes.
